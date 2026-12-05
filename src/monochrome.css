@@ -58,3 +58,5 @@
 .footer-grid .logo-wordmark{font-size:clamp(15px,1.7vw,24px)}
 .ss-arrow-hero{display:block;width:100%;height:auto;object-fit:contain}
 .ss-stage{mix-blend-mode:screen}
+
+@media(max-width:760px){.faq-layout{grid-template-columns:minmax(0,1fr)}}
