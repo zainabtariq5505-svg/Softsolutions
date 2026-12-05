@@ -40,3 +40,14 @@
   .client-brand-grid li{min-height:96px;padding:12px}
   .client-brand-grid img{height:54px}
 }
+
+.feedback-section{background:#111;color:#f4f4f4}
+.feedback-section h2{text-align:center;margin:0 0 36px}
+.feedback-cards{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;max-width:920px;margin-inline:auto}
+.feedback-card{border:1px solid #383838;border-radius:18px;background:#1c1c1c;padding:clamp(24px,4vw,42px);min-width:0}
+.feedback-card h3{margin:0 0 10px;font-size:clamp(21px,2vw,26px)}
+.feedback-card p{color:#ccc;margin:0 0 20px}
+.feedback-card .textlink{color:#fff}
+.feedback-icon{display:block;font:52px/.75 Georgia,serif;color:#bcbcbc;margin-bottom:10px}
+.feedback-case-study{align-content:center}
+@media(max-width:640px){.feedback-cards{grid-template-columns:1fr}.feedback-section h2{margin-bottom:24px}}
