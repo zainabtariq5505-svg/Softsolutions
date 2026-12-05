@@ -17,3 +17,16 @@
 @keyframes ss-rotate{0%{transform:rotateX(-12deg) rotateY(-24deg) rotateZ(-8deg)}50%{transform:rotateX(12deg) rotateY(156deg) rotateZ(8deg)}100%{transform:rotateX(-12deg) rotateY(336deg) rotateZ(-8deg)}}
 @media(max-width:760px){.ss-sculpture{width:min(95%,350px)}.ribbon-scene{height:340px}.ss-stage{inset:0}}
 @media(prefers-reduced-motion:reduce){.ss-sculpture{animation:none;transform:rotateX(-10deg) rotateY(-20deg) rotateZ(-6deg);will-change:auto}}
+
+/* Draw decorative arrows independent of the device's emoji font. */
+.ui-arrow::before,.cta::before,.page-hero::after{
+  background:currentColor;
+  clip-path:polygon(32% 0,100% 0,100% 68%,84% 68%,84% 27%,12% 100%,0 88%,73% 16%,32% 16%);
+}
+.ui-arrow::before{content:"";display:block;width:.72em;height:.72em}
+.cta::before,.page-hero::after{width:.85em;height:.85em}
+
+@media(max-width:760px){
+  .cta::before,.page-hero::after{display:none}
+  .hero-premium .actions{flex-wrap:wrap;row-gap:12px}
+}
