@@ -30,3 +30,13 @@
   .cta::before,.page-hero::after{display:none}
   .hero-premium .actions{flex-wrap:wrap;row-gap:12px}
 }
+
+.client-brand-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.client-brand-grid li{display:grid;place-items:center;min-height:116px;padding:18px;background:#f7f7f7;border:1px solid #e7e7e7;border-radius:10px}
+.client-brand-grid .client-brand-dark{background:#1a1a1a;border-color:#343434}
+.client-brand-grid img{display:block;width:min(100%,144px);height:64px;object-fit:contain;filter:none}
+@media(max-width:760px){
+  .client-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .client-brand-grid li{min-height:96px;padding:12px}
+  .client-brand-grid img{height:54px}
+}
