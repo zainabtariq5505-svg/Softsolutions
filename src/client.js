@@ -29,3 +29,35 @@ if(form){const requested=new URLSearchParams(location.search).get('service');if(
 fetch('/api/status').then(r=>r.json()).then(s=>{delivery=s.inquiries;if(delivery){document.querySelector('#form-notice').textContent='Tell us about your project. Your inquiry is securely submitted to SOFT SOLUTIONS.';form.querySelector('button[type=submit]').textContent='Send project inquiry ↗'}}).catch(()=>{});
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const data=Object.fromEntries(new FormData(form));const status=document.querySelector('#form-status');if(data.fax)return;if(!delivery){const brief='SOFT SOLUTIONS — PROJECT BRIEF\n\n'+Object.entries(data).filter(([k])=>!['fax','consent'].includes(k)).map(([k,v])=>k.toUpperCase()+': '+v).join('\n\n')+'\n\nDraft only. This brief has not been sent to SOFT SOLUTIONS.';const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='soft-solutions-project-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Your brief is ready to download. It has not been sent to the agency.';return;}const button=form.querySelector('button[type=submit]');button.disabled=true;status.textContent='Sending your inquiry…';try{const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,attribution,elapsed:Date.now()-started})});const result=await r.json();if(!r.ok)throw Error(result.error||'Unable to send. Please try again.');status.textContent='Your inquiry has been accepted. Thank you for sharing your project.';form.reset();update()}catch(err){status.textContent=err.message}finally{button.disabled=false}});}
 update();if(!saved)fetch('/api/region').then(r=>r.json()).then(data=>{if(!regions[data.region]||data.region==='ROW')return;const el=document.querySelector('#region-suggestion');el.textContent='It looks like you’re in '+regions[data.region][0]+'. View your regional currency?';const yes=document.createElement('button');yes.textContent='Use '+regions[data.region][1];yes.onclick=()=>select(data.region);const no=document.createElement('button');no.textContent='Keep USD';no.onclick=()=>select('ROW');el.append(document.createElement('br'),yes,no);el.classList.remove('hidden')}).catch(()=>{});
+
+for(const frame of document.querySelectorAll('[data-redesign]')){
+  const range=frame.querySelector('input');
+  let activePointer=null, pendingValue, frameRequest;
+  const updateComparison=()=>{
+    const before=Number(range.value);
+    frame.style.setProperty('--redesign-split',before+'%');
+    range.setAttribute('aria-valuetext',before+'% before, '+(100-before)+'% after');
+  };
+  const setPosition=event=>{
+    const bounds=frame.getBoundingClientRect();
+    pendingValue=Math.round(Math.min(1,Math.max(0,(event.clientX-bounds.left)/bounds.width))*100);
+    if(frameRequest)return;
+    frameRequest=requestAnimationFrame(()=>{
+      frameRequest=0;
+      range.value=pendingValue;
+      updateComparison();
+    });
+  };
+  frame.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    activePointer=event.pointerId;
+    frame.setPointerCapture(activePointer);
+    setPosition(event);
+  });
+  frame.addEventListener('pointermove',event=>{if(event.pointerId===activePointer)setPosition(event);});
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    frame.addEventListener(name,event=>{if(event.pointerId===activePointer)activePointer=null;});
+  }
+  range.addEventListener('input',updateComparison);
+  updateComparison();
+}

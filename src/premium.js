@@ -13,7 +13,13 @@ function brandSection(textlink){
 }
 function storefrontImprovements(){
  return `<section class="section redesign-section dark" aria-labelledby="redesign-title"><div class="wrap">
-  <div class="redesign-intro"><h2 id="redesign-title">Make checkout easier</h2><p>Two changes we can make to help shoppers complete a purchase.</p></div>
+  <div class="redesign-intro"><h2 id="redesign-title">Make checkout easier</h2><p>Drag to compare two checkout flows and see what changes for the shopper.</p></div>
+  <div class="redesign-frame" data-redesign>
+   <div class="checkout-preview checkout-after" aria-hidden="true"><strong>Checkout</strong><span>After</span><ul><li>Delivery cost shown up front</li><li>Check out as a guest</li></ul><b>Continue to payment</b></div>
+   <div class="checkout-preview checkout-before" aria-hidden="true"><strong>Checkout</strong><span>Before</span><ul><li>Delivery cost shown at the last step</li><li>Account required</li></ul><b>Create an account</b></div>
+   <span class="redesign-divider" aria-hidden="true"><span>‹ ›</span></span>
+   <input class="redesign-range" type="range" min="0" max="100" value="50" aria-label="Compare checkout before and after" aria-valuetext="Equal view of before and after">
+  </div>
   <div class="redesign-notes"><article><strong>Show delivery costs earlier</strong><p>Give shoppers a clearer picture of the total before they reach payment.</p></article><article><strong>Offer guest checkout</strong><p>Let first-time customers place an order without creating an account.</p></article></div>
  </div></section>`;
 }
