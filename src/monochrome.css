@@ -151,3 +151,19 @@
 .editorial-site :is(.page-hero,.service-editorial,.service-booking) .btn>span{background:#111;color:white}
 .editorial-site .nav-service>a:focus-visible{outline-color:#111}
 .editorial-site .feedback-actions .textlink{color:#202020;border-color:#777}
+
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  .editorial-copy h1{
+    background-image:linear-gradient(105deg,#0b0b0b 34%,#254c70 43%,#7c6037 50%,#355a7a 56%,#0b0b0b 66%);
+    background-size:300% 100%;
+    background-position:100% 50%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:editorial-headline-shine 5s ease-in-out infinite alternate;
+  }
+}
+@keyframes editorial-headline-shine{from{background-position:100% 50%}to{background-position:0% 50%}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+  .editorial-copy h1{animation:none;background-image:none;color:inherit}
+}
