@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 await fs.mkdir('dist/server',{recursive:true});
 await fs.mkdir('public',{recursive:true});
 await fs.mkdir('public/media',{recursive:true});
-for(const file of ['soft-solutions-film.mp4','soft-solutions-film-poster.jpg'])await fs.copyFile('assets/film/'+file,'public/media/'+file);
+for(const file of ['soft-solutions-film-vo.mp4','soft-solutions-film-poster.jpg','soft-solutions-film-en.vtt'])await fs.copyFile('assets/film/'+file,'public/media/'+file);
 await fs.writeFile('public/robots.txt','User-agent: *\nAllow: /\n');
 for(const [name,input] of [['styles','styles.css'],['client','client.js'],['config','config.js']])await fs.writeFile('src/'+name+'-text.js','export default '+JSON.stringify(await fs.readFile('src/'+input,'utf8'))+';');
 let config=await fs.readFile('src/config.js','utf8');let render=(await fs.readFile('src/render.js','utf8')).replace(/^import .*;\r?\n/gm,'');let worker=(await fs.readFile('src/worker.js','utf8')).replace(/^import .*;\r?\n/gm,'');
