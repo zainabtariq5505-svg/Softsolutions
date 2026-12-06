@@ -82,3 +82,13 @@
 .redesign-divider span{position:absolute;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#111;box-shadow:0 3px 16px #0009;font-size:21px;font-weight:700;white-space:nowrap}
 .redesign-range{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .redesign-frame:has(.redesign-range:focus-visible){outline:2px solid #fff;outline-offset:4px}
+
+.checkout-preview>:is(strong,ul){max-width:40%}
+.checkout-after{justify-items:end;text-align:right}
+.checkout-after ul{list-style:none;padding:0}
+@media(max-width:640px){
+  .checkout-preview{padding-inline:12px}
+  .checkout-preview>:is(strong,ul){max-width:43%}
+  .checkout-preview strong{font-size:clamp(17px,5vw,24px);overflow-wrap:anywhere}
+  .checkout-preview b{max-width:43%;font-size:11px}
+}
