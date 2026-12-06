@@ -47,7 +47,7 @@
 .feedback-card{margin:0;border:1px solid #414141;border-radius:20px;background:#1d1d1d;padding:clamp(20px,3vw,34px);min-width:0;box-shadow:0 18px 34px #0005}
 .feedback-card:nth-child(2){transform:translateY(-12px)}
 .feedback-card figcaption{font-size:.82rem;color:#d0d0d0;margin-bottom:12px}
-.feedback-card blockquote{margin:0;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55}
+.feedback-card blockquote{color:#f4f4f4;margin:0;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55}
 .feedback-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 24px;margin-top:24px}
 .feedback-actions .textlink{color:#fff}
 @media(max-width:760px){.feedback-cards{grid-template-columns:1fr;max-width:460px}.feedback-card:nth-child(2){transform:none}.feedback-section h2{margin-bottom:20px}}
@@ -150,3 +150,4 @@
 .editorial-site :is(.page-hero,.service-editorial,.service-booking) .btn{background:#111;color:white;border-color:#111;border-radius:0}
 .editorial-site :is(.page-hero,.service-editorial,.service-booking) .btn>span{background:#111;color:white}
 .editorial-site .nav-service>a:focus-visible{outline-color:#111}
+.editorial-site .feedback-actions .textlink{color:#202020;border-color:#777}
