@@ -31,3 +31,14 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValid
 update();if(!saved)fetch('/api/region').then(r=>r.json()).then(data=>{if(!regions[data.region]||data.region==='ROW')return;const el=document.querySelector('#region-suggestion');el.textContent='It looks like you’re in '+regions[data.region][0]+'. View your regional currency?';const yes=document.createElement('button');yes.textContent='Use '+regions[data.region][1];yes.onclick=()=>select(data.region);const no=document.createElement('button');no.textContent='Keep USD';no.onclick=()=>select('ROW');el.append(document.createElement('br'),yes,no);el.classList.remove('hidden')}).catch(()=>{});
 
 
+
+for(const frame of document.querySelectorAll('[data-redesign]')){
+  const range=frame.querySelector('input');
+  const updateComparison=()=>{
+    const before=Number(range.value);
+    frame.style.setProperty('--redesign-split',before+'%');
+    range.setAttribute('aria-valuetext',before+'% before, '+(100-before)+'% after');
+  };
+  range.addEventListener('input',updateComparison);
+  updateComparison();
+}

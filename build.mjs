@@ -11,6 +11,7 @@ const assets={};for(const name of ['aurel','forma','soft-solutions-logo-gold','s
 for(const name of ['forma','aurel','orbit','fatima-study-advisor'])assets['/assets/cover-'+name+'.jpg']=(await fs.readFile('assets/cover-'+name+'.jpg')).toString('base64');
 for(const file of await fs.readdir('assets/brands'))if(/^[a-z]+\.(?:png|svg)$/.test(file))assets['/assets/brands/'+file]=(await fs.readFile('assets/brands/'+file)).toString('base64');
 assets['/assets/soft-solutions-ss-arrow.png']=(await fs.readFile('assets/soft-solutions-ss-arrow.png')).toString('base64');
+for(const file of ['home-before.png','home-after.png'])assets['/assets/comparison/'+file]=(await fs.readFile('assets/comparison/'+file)).toString('base64');
 const brandIcon=(await fs.readFile('assets/soft-solutions-monogram.jpeg')).toString('base64');
 const flagAssets={};for(const file of await fs.readdir('assets/flags'))if(/^[a-z]{2}\.svg$/.test(file))flagAssets['/flags/'+file]=(await fs.readFile('assets/flags/'+file)).toString('base64');
 await fs.writeFile('src/assets-text.js','export default '+JSON.stringify(assets)+';');
