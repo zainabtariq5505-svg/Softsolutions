@@ -167,3 +167,9 @@
 @media(prefers-reduced-motion:reduce),(forced-colors:active){
   .editorial-copy h1{animation:none;background-image:none;color:inherit}
 }
+
+.editorial-site .brand-film{padding-block:clamp(50px,7vw,100px)}
+.brand-film h2{font-family:"Bodoni MT","DM Serif Display",Georgia,serif;font-weight:400;margin-bottom:12px}
+.brand-film .wrap>p{margin:0 0 25px;color:#444}
+.brand-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d0d0d;border-radius:16px}
+.brand-film .textlink{margin-top:20px;display:inline-flex;align-items:center}
