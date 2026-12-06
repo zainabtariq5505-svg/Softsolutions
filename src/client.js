@@ -34,11 +34,32 @@ update();if(!saved)fetch('/api/region').then(r=>r.json()).then(data=>{if(!region
 
 for(const frame of document.querySelectorAll('[data-redesign]')){
   const range=frame.querySelector('input');
+  let activePointer=null, pendingValue, frameRequest;
   const updateComparison=()=>{
     const before=Number(range.value);
     frame.style.setProperty('--redesign-split',before+'%');
     range.setAttribute('aria-valuetext',before+'% before, '+(100-before)+'% after');
   };
+  const setPosition=event=>{
+    const bounds=frame.getBoundingClientRect();
+    pendingValue=Math.round(Math.min(1,Math.max(0,(event.clientX-bounds.left)/bounds.width))*100);
+    if(frameRequest)return;
+    frameRequest=requestAnimationFrame(()=>{
+      frameRequest=0;
+      range.value=pendingValue;
+      updateComparison();
+    });
+  };
+  frame.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    activePointer=event.pointerId;
+    frame.setPointerCapture(activePointer);
+    setPosition(event);
+  });
+  frame.addEventListener('pointermove',event=>{if(event.pointerId===activePointer)setPosition(event);});
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    frame.addEventListener(name,event=>{if(event.pointerId===activePointer)activePointer=null;});
+  }
   range.addEventListener('input',updateComparison);
   updateComparison();
 }

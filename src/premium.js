@@ -12,16 +12,17 @@ function brandSection(textlink){
  return `<section class="section work-section client-brands" id="selected-work" aria-labelledby="client-brands-title"><div class="wrap"><div class="section-head"><h2 id="client-brands-title">Brands we’ve worked with</h2>${textlink('Browse our portfolio','/work')}</div><ul class="client-brand-grid">${brandLogos.map(([brand,file])=>`<li class="${file==='suzuki.svg'?'client-brand-dark':''}"><img src="/assets/brands/${file}" alt="${brand}" decoding="async" loading="lazy"></li>`).join('')}</ul></div></section>`;
 }
 function redesignComparison(){
+ const chart=(kind,orders)=>`<div class="sales-chart sales-chart-${kind}" aria-hidden="true"><div class="sales-bars">${orders.map(value=>`<i style="--bar:${value*2}%"></i>`).join('')}</div></div>`;
  return `<section class="section redesign-section dark" aria-labelledby="redesign-title"><div class="wrap">
-  <div class="redesign-intro"><h2 id="redesign-title">Before and after</h2><p>Drag to compare two versions of the Soft Solutions homepage.</p></div>
+  <div class="redesign-intro"><h2 id="redesign-title">From store visits to sales</h2><p>Drag to compare weekly orders before and after a storefront and checkout redesign. Illustrative example with sample data.</p></div>
   <div class="redesign-frame" data-redesign>
-   <img class="redesign-after" src="/assets/comparison/home-after.png" alt="Updated Soft Solutions homepage with a sales-focused headline and the SS Arrow logo" loading="lazy" decoding="async">
-   <img class="redesign-before" src="/assets/comparison/home-before.png" alt="Earlier Soft Solutions homepage with a headline listing websites, branding and video" loading="lazy" decoding="async">
+   ${chart('after',[18,23,27,30,34,40,45,48])}${chart('before',[10,9,11,8,11,12,11,13])}
    <span class="redesign-tag redesign-tag-before" aria-hidden="true">Before</span><span class="redesign-tag redesign-tag-after" aria-hidden="true">After</span>
    <span class="redesign-divider" aria-hidden="true"><span>‹ ›</span></span>
-   <input class="redesign-range" type="range" min="0" max="100" value="50" aria-label="Before and after homepage comparison" aria-valuetext="Equal view of before and after">
+   <input class="redesign-range" type="range" min="0" max="100" value="50" aria-label="Compare illustrative store orders before and after" aria-valuetext="Equal view of before and after">
+   <span class="sales-chart-unit">Weekly orders · same scale</span>
   </div>
-  <div class="redesign-notes"><p><strong>A clearer offer.</strong> The new headline says what customers can achieve before they read the service details.</p><p><strong>A direct next step.</strong> The main button now takes visitors straight to the services page.</p></div>
+  <div class="redesign-notes"><article><span>Before · sample data</span><strong>85 orders</strong><p>Over eight weeks. Delivery costs appeared late, and customers had to create an account at checkout.</p></article><article><span>After · sample data</span><strong>265 orders</strong><p>Over eight weeks. The redesigned store shows delivery costs earlier and lets customers check out as guests.</p></article></div>
  </div></section>`;
 }
 
