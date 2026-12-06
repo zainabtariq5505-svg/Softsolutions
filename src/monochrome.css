@@ -93,16 +93,16 @@
   .checkout-preview b{max-width:43%;font-size:11px}
 }
 
-.editorial-home{background:#f5f2ec}
-.editorial-home .announcement{display:none}
-.editorial-home header,.editorial-home header.is-scrolled{background:#f5f2ec;color:#101010;border:0}
-.editorial-home header .nav{width:100%;max-width:none;padding-inline:5%;height:clamp(70px,6.67vw,105px)}
-.editorial-home header .logo-wordmark{color:#090909;font-size:clamp(14px,1.75vw,27px);max-width:8ch;white-space:normal;line-height:.9}
-.editorial-home header .logo img{filter:invert(1);mix-blend-mode:multiply}
-.editorial-home header nav{margin-left:auto;gap:clamp(18px,3.2vw,52px);font-size:clamp(13px,1.25vw,19px)}
-.editorial-home header nav>a,.editorial-home header .nav-service>a,.editorial-home header .menu{color:#111}
-.editorial-home header nav a.active:after{width:100%;height:2px;border-radius:0;background:#111;margin:6px 0 -8px}
-.editorial-home header nav>a[href="/about"],.editorial-home header .nav>[data-region-trigger],.editorial-home header .nav>.btn,.editorial-home header .nav-service>a>span{display:none}
+.editorial-site{background:#f5f2ec}
+.editorial-site .announcement{display:none}
+.editorial-site header,.editorial-site header.is-scrolled{background:#f5f2ec;color:#101010;border:0}
+.editorial-site header .nav{width:100%;max-width:none;padding-inline:5%;height:clamp(70px,6.67vw,105px)}
+.editorial-site header .logo-wordmark{color:#090909;font-size:clamp(14px,1.75vw,27px);max-width:8ch;white-space:normal;line-height:.9}
+.editorial-site header .logo img{filter:invert(1);mix-blend-mode:multiply}
+.editorial-site header nav{margin-left:auto;gap:clamp(18px,3.2vw,52px);font-size:clamp(13px,1.25vw,19px)}
+.editorial-site header nav>a,.editorial-site header .nav-service>a,.editorial-site header .menu{color:#111}
+.editorial-site header nav a.active:after{width:100%;height:2px;border-radius:0;background:#111;margin:6px 0 -8px}
+.editorial-site header nav>a[href="/about"],.editorial-site header .nav>[data-region-trigger],.editorial-site header .nav>.btn,.editorial-site header .nav-service>a>span{display:none}
 .editorial-hero,.editorial-intro{position:relative;background:#f5f2ec;color:#101010}
 .editorial-hero{min-height:clamp(490px,43.7vw,760px);display:flex;align-items:center;padding:38px 5% 50px}
 .editorial-copy{position:relative;z-index:1;width:57%}
@@ -127,7 +127,7 @@
 .editorial-services a{font-weight:750;font-size:clamp(16px,1.5vw,24px)}
 .editorial-services p{line-height:1.4;font-size:clamp(13px,1.15vw,18px)}
 @media(max-width:850px){
- .editorial-home header .nav nav.open{background:#f5f2ec}
+ .editorial-site header .nav nav.open{background:#f5f2ec}
  .editorial-hero{display:block;padding:45px 5% 0;min-height:0}
  .editorial-copy{width:100%}
  .editorial-copy h1{max-width:12em;font-size:clamp(42px,9vw,72px)}
@@ -138,3 +138,15 @@
  .editorial-intro-copy>p,.editorial-services li{border:0;padding:0}
  .editorial-services{margin-left:0}
 }
+
+.editorial-site main>.section:not(.dark),.editorial-site .cta,.editorial-site .page-hero,.editorial-site .service-editorial,.editorial-site .service-booking{background:#f5f2ec;color:#111}
+.editorial-site :is(.page-hero,.service-editorial,.service-booking) :is(h1,h2,h1 em){font-family:"Bodoni MT","DM Serif Display",Georgia,serif;color:#101010;font-weight:400}
+.editorial-site .page-hero:after{display:none}
+.editorial-site :is(.page-hero,.service-editorial,.service-booking) :is(p,.eyebrow,.breadcrumbs,.breadcrumbs a){color:#444}
+.editorial-site :is(.page-hero,.service-editorial) .eyebrow:before{background:#111}
+.editorial-site .expertise-list,.editorial-site .expertise-row{border-color:#c9c2b6}
+.editorial-site .service-menu{background:#f5f2ec;color:#111;border-color:#c9c2b6}
+.editorial-site .service-menu :is(a,p,small,strong,.eyebrow,b){color:#111}
+.editorial-site :is(.page-hero,.service-editorial,.service-booking) .btn{background:#111;color:white;border-color:#111;border-radius:0}
+.editorial-site :is(.page-hero,.service-editorial,.service-booking) .btn>span{background:#111;color:white}
+.editorial-site .nav-service>a:focus-visible{outline-color:#111}
